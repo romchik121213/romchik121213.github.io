@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOMGRADE</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #2b1608 0%, #120a04 45%, #060302 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Arial Black', Arial, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== ИСКРЫ ===== */
+  .sparks { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .spark {
+    position: absolute;
+    bottom: -20px;
+    font-size: 22px;
+    opacity: 0;
+    animation: flyUp linear infinite;
+  }
+  @keyframes flyUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== БАЛАНС ===== */
+  .balance {
+    margin-top: 18px;
+    font-size: 22px;
+    color: #ffd98a;
+    text-shadow: 0 0 12px rgba(255,170,0,.6);
+    z-index: 5;
+  }
+
+  /* ===== ЛОГО ===== */
+  .logo {
+    margin-top: 14vh;
+    font-size: 90px;
+    z-index: 5;
+    animation: pulse 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(255,140,0,.8));
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+
+  .title {
+    margin-top: 10px;
+    font-size: 46px;
+    letter-spacing: 4px;
+    background: linear-gradient(180deg, #ffd24d, #ff7a00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    z-index: 5;
+    text-shadow: none;
+  }
+
+  /* ===== СЛОГАН КАЧАЕТСЯ ===== */
+  .slogan {
+    margin-top: 8px;
+    font-size: 17px;
+    color: #ffb84d;
+    z-index: 5;
+    animation: sway 3s ease-in-out infinite;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50%      { transform: rotate(2.5deg); }
+  }
+
+  /* ===== КНОПКИ ===== */
+  .menu {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    z-index: 5;
+    width: 300px;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffa41b, #ff6a00);
+    box-shadow: 0 0 18px rgba(255,120,0,.55), inset 0 -3px 0 rgba(0,0,0,.25);
+    cursor: pointer;
+    transition: transform .12s, filter .12s;
+  }
+  .btn:hover  { transform: scale(1.04); filter: brightness(1.1); }
+  .btn:active { filter: brightness(.9); transform: scale(.98); }
+</style>
+</head>
+<body>
+
+  <!-- Летящие искры -->
+  <div class="sparks" id="sparks"></div>
+
+  <!-- Баланс -->
+  <div class="balance" id="balance">⭐ 0.00</div>
+
+  <!-- Лого и заголовок -->
+  <div class="logo">💥</div>
+  <div class="title">BOOMGRADE</div>
+  <div class="slogan">Открывай кейсы. Выбивай NFT</div>
+
+  <!-- Меню -->
+  <nav class="menu">
+    <a class="btn" href="#">🎮 Игры</a>
+    <a class="btn" href="#">⭐ Вывести</a>
+    <a class="btn" href="#">🏆 Лидеры</a>
+    <a class="btn" href="#">⚡ Апгрейд</a>
+    <a class="btn" href="#">🎁 Кейсы</a>
+    <a class="btn" href="#">💰 Пополнить</a>
+  </nav>
+
+<script>
+  // ===== ИСКРЫ =====
+  const sparksBox = document.getElementById('sparks');
+  const icons = ['✦', '✧', '✴', '🔥', '💥', '✨'];
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.textContent = icons[Math.floor(Math.random() * icons.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (14 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (4 + Math.random() * 5) + 's';
+    s.style.animationDelay = Math.random() * 6 + 's';
+    s.style.opacity = 0;
+    sparksBox.appendChild(s);
+  }
+</script>
+</body>
+</html>
